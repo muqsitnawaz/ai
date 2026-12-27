@@ -485,6 +485,37 @@ describe('doGenerate', () => {
       expect(result.warnings).toMatchInlineSnapshot(`[]`);
     });
   });
+
+  describe('tool warnings', () => {
+    it('should not warn about the default auto tool choice', async () => {
+      prepareJsonResponse({ content: '' });
+
+      const { warnings } = await model.doGenerate({
+        prompt: TEST_PROMPT,
+        toolChoice: { type: 'auto' },
+      });
+
+      expect(warnings).toMatchInlineSnapshot(`[]`);
+    });
+
+    it('should warn about a tool choice other than auto', async () => {
+      prepareJsonResponse({ content: '' });
+
+      const { warnings } = await model.doGenerate({
+        prompt: TEST_PROMPT,
+        toolChoice: { type: 'required' },
+      });
+
+      expect(warnings).toMatchInlineSnapshot(`
+        [
+          {
+            "feature": "toolChoice",
+            "type": "unsupported",
+          },
+        ]
+      `);
+    });
+  });
 });
 
 describe('doStream', () => {
