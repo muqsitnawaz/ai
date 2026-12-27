@@ -157,7 +157,7 @@ export class OpenAICompatibleCompletionLanguageModel implements LanguageModelV4 
       warnings.push({ type: 'unsupported', feature: 'tools' });
     }
 
-    if (toolChoice != null) {
+    if (toolChoice != null && toolChoice.type !== 'auto') {
       warnings.push({ type: 'unsupported', feature: 'toolChoice' });
     }
 
